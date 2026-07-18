@@ -1,0 +1,26 @@
+[task]
+name = "dynamo/log-report"
+description = "Parse web access logs, clean the records by filtering out corrupted entries, and output a structured report to the output folder."
+
+[verifier]
+timeout_sec = 300
+
+[metadata]
+category = "data_engineering"
+subcategory = "log_parsing"
+task_objective = "clean_and_format_access_logs"
+artifact_type = "cleaned_data_report"
+expert_time_estimate_hours = 0.5
+model_tested = "gemini-1.5-pro"
+agent_tested = "custom-data-agent"
+difficulty_explanation = "Requires handling irregular spacing and potential corruption in web server access logs while ensuring strict adherence to schema outputs."
+solution_explanation = "The solution reads the input log, filters out lines not matching standard Apache common log format rules, and writes a well-formatted CSV to the output directory."
+verification_explanation = "The verifier checks that the output file exists, contains the exact expected record count, and matches the column data format specified in the instructions."
+
+[environment]
+allow_internet = false
+mcp_servers = []
+
+artifacts = [
+    "output/cleaned_data.csv"
+]
